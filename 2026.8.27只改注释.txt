@@ -34,7 +34,7 @@ j_dkx_UP:=CLOSE>j_DKX and REF(CLOSE,1)<=REF(j_DKX,1);
 j_dkx_DN:=CLOSE<j_DKX and REF(CLOSE,1)>=REF(j_DKX,1);
 j_dkx10_UP:=CLOSE>j_dkx10 and REF(CLOSE,1)<=REF(j_dkx10,1);
 j_dkx10_DN:=CLOSE<j_dkx10 and REF(CLOSE,1)>=REF(j_dkx10,1);
-DRAWICON(j_dkx_UP, open*0.985, 12);//站上多空线时标图标1
+DRAWICON(j_dkx_UP, open*0.989, 12);//站上多空线时标图标1
 //给多空线补足不显示的虚线。
 DRAWLINE(j_dkx_GG, j_DKX, j_dkx_UP, j_DKX, 0), RGB(255,0,0), DOTLINE;
 DRAWLINE(j_dkx_GG, j_DKX, j_dkx_DN, j_DKX, 0), RGB(0,200,200), DOTLINE;
@@ -46,19 +46,19 @@ j_dkx_longprofit:=(c - j_dkx);
 j_dkx_shortprofit:=(j_dkx - c);
 j_dkx_longpercent:=j_dkx_longprofit / c;
 j_dkx_shortpercent:=j_dkx_shortprofit / c;
-DRAWTEXT(j_dkx_longpercent>0.240,H*1.082,'针尖'),COLORCC00FF;
-DRAWTEXT(j_dkx_shortpercent>0.225,H*0.902,'针尖'),COLORCC00FF;
-DRAWTEXT(CROSS(j_DKX,j_dkx10),j_DKX*1.020,'√'),COLORRED;
-DRAWTEXT(CROSS(j_dkx10,j_DKX),j_DKX*1.020,'X'),COLORGREEN;
+DRAWTEXT(j_dkx_longpercent>0.240,H*1.080,'针尖'),COLORCC00FF;
+DRAWTEXT(j_dkx_shortpercent>0.225,H*0.888,'针尖'),COLORCC00FF;
+DRAWTEXT(CROSS(j_DKX,j_dkx10),j_DKX*0.995,'√'),COLORRED;
+DRAWTEXT(CROSS(j_dkx10,j_DKX),j_DKX*1.01,'X'),COLORGREEN;
 
 //超级趋势
-//计算今天最高价<昨天最高价 and 昨天最高价小于前天最高价时，HH1用前天的值
+//白实线：连续三天最高价在下降，取前天最高值
 j_HH11:=IF(H<REF(H,1) AND REF(H,1)<REF(H,2),REF(H,2),0);
-//当今天的H是前2天最高时，取最高价
+//白虚线，连续三天有高点，取最高价
 j_HH22:=IF(H>REF(H,1) AND REF(H,1)>REF(H,2),H,0);
-//低点大于昨天，昨天低点大于前天，取前天的低点
+//白黄线，连续三天低点在走高，取最低日的低点
 j_LL11:=IF(L>REF(L,1) AND REF(L,1)>REF(L,2),REF(L,2),0);
-//低点小于昨天，昨天低点小于前天，取今天的低点。
+//黄虚线，连续三天有低点，取今天的低点
 j_LL22:=IF(L<REF(L,1) AND REF(L,1)<REF(L,2),REF(L,0),0);
 //获取tr的波动值
 j_Periods:=1;
@@ -90,7 +90,7 @@ j_GG:=IF(j_K2=1,j_UP,j_DN);
 j_supt_up_con:=CLOSE>j_HH2 and REF(CLOSE,1)<=REF(j_HH2,1) and REF(CLOSE,1)<=REF(j_GG,1);
 j_supt_dn_con:=CLOSE<j_LL2 AND REF(CLOSE,1)>REF(j_LL2,1) and REF(CLOSE,1)>REF(j_GG,1);
 DRAWICON(j_supt_up_con, open*1.01, 3);
-DRAWICON(j_supt_dn_con, open*1.01, 2);
+DRAWICON(j_supt_dn_con, open*0.998, 2);
 //多头趋势线（K2<0 时为多头）用黄色
 SUPT_UP:IF(j_K2<0,j_GG,DRAWNULL),LINETHICK1,COLORYELLOW;
 //空头趋势线（K2>0 时为空头）用白色
@@ -169,8 +169,8 @@ j_ma_day:=j_ma_day=8;
 //STICKLINE(j_ma_day AND j_ma,H,L,0,0),COLORGRAY;  // 灰色背景突出粘合区域
 
 //MA35买卖提示
-DRAWTEXT(CROSS(C,MA35),H*1.021,'买入'),COLORRED;  // 紫色买入
-DRAWTEXT(CROSS(MA35,C),H*1.021,'卖出'),COLORGREEN;  // 黄色卖出
+DRAWTEXT(CROSS(C,MA35),H*1.025,'买入'),COLORRED;  // 紫色买入
+DRAWTEXT(CROSS(MA35,C),H*1.025,'卖出'),COLORGREEN;  // 黄色卖出
 
 //MA5买卖提示
 //DRAWTEXT(CROSS(C,MA5) and dif>0,H*1.009,'买'),COLORCC00FF;  // 紫色买入
@@ -188,8 +188,8 @@ j_TJ11:=j_TN1=9;
 j_TJ13:=ISLASTBAR AND BETWEEN(j_TN1,5,9);
 j_TY1:=(BACKSET(j_TJ11>0,9) OR BACKSET(j_TJ13>0,j_TN1))*j_TN1;
 //DRAWTEXT(TY1>0,L*0.99,VAR2STR(TY1,0)),COLORFFA800;
-DRAWTEXT(j_TN1=7,L*0.95,'七转'),COLORGREEN;
-DRAWTEXT(j_TN1=9,L*0.95,'九转'),COLORRED;
+DRAWTEXT(j_TN1=7,L*0.990,'七转'),COLORGREEN;
+DRAWTEXT(j_TN1=9,L*0.990,'九转'),COLORRED;
 j_TA2:=C>REF(C,4);
 j_TN2:=BARSLASTCOUNT(j_TA2);
 j_TN2:=IF(j_TN2>0,IF(FRACPART(j_TN2/9)>0,round(FRACPART(j_TN2/9)*9),9),0);
@@ -197,5 +197,5 @@ j_TJ21:=j_TN2=9;
 j_TJ23:=ISLASTBAR AND BETWEEN(j_TN2,5,9);
 j_TY2:=(BACKSET(j_TJ21>0,9) OR BACKSET(j_TJ23>0,j_TN2))*j_TN2;
 //DRAWTEXT(TY2>0,H*1.01,VAR2STR(TY2,0)),COLORFFA800;
-DRAWTEXT(j_TN2=7,H*1.03,'七转'),COLORRED;
-DRAWTEXT(j_TN2=9,H*1.03,'九转'),COLORGREEN;
+DRAWTEXT(j_TN2=7,H*1.015,'七转'),COLORRED;
+DRAWTEXT(j_TN2=9,H*1.015,'九转'),COLORGREEN;
